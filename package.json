@@ -1,0 +1,43 @@
+{
+  "name": "aral-sea-abm-simulation",
+  "version": "1.0.0",
+  "description": "Interactive Agent-Based Model simulation of water resource management in the Aral Sea region",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "python3 -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'No build process needed - static web application'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "aral-sea",
+    "water-resources",
+    "agent-based-model",
+    "simulation",
+    "p5js",
+    "geographic-visualization",
+    "environmental-modeling",
+    "central-asia"
+  ],
+  "author": "Aral Sea ABM Simulation Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/aral-sea-abm-simulation.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/aral-sea-abm-simulation/issues"
+  },
+  "homepage": "https://github.com/your-username/aral-sea-abm-simulation#readme",
+  "devDependencies": {},
+  "dependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

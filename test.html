@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Aral Sea ABM</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            background: #0b1220; 
+            color: #c9d4ea; 
+        }
+        .test-item { 
+            margin: 10px 0; 
+            padding: 10px; 
+            border: 1px solid #4a9eff; 
+            border-radius: 5px; 
+        }
+        .success { border-color: #4CAF50; background: rgba(76, 175, 80, 0.1); }
+        .error { border-color: #f44336; background: rgba(244, 67, 54, 0.1); }
+        .info { border-color: #2196F3; background: rgba(33, 150, 243, 0.1); }
+    </style>
+</head>
+<body>
+    <h1>Aral Sea ABM - System Test</h1>
+    
+    <div id="test-results">
+        <div class="test-item info">
+            <h3>Testing Application Components...</h3>
+        </div>
+    </div>
+
+    <script>
+        const results = document.getElementById('test-results');
+        
+        function addTest(name, status, message) {
+            const div = document.createElement('div');
+            div.className = `test-item ${status}`;
+            div.innerHTML = `<strong>${name}:</strong> ${message}`;
+            results.appendChild(div);
+        }
+        
+        // Test 1: Check if p5.js loads
+        function testP5() {
+            if (typeof p5 !== 'undefined') {
+                addTest('p5.js Library', 'success', 'p5.js loaded successfully');
+                return true;
+            } else {
+                addTest('p5.js Library', 'error', 'p5.js failed to load');
+                return false;
+            }
+        }
+        
+        // Test 2: Check geographic data files
+        async function testGeoData() {
+            const files = ['aral.txt', 'KAZ_b.txt', 'UZB_b.txt', 'TKM_b.txt', 'KGS_b.txt', 'TJK_b.txt', 'AFG_b.txt'];
+            let successCount = 0;
+            
+            for (const file of files) {
+                try {
+                    const response = await fetch(file);
+                    if (response.ok) {
+                        const text = await response.text();
+                        if (text.includes('"type":') && text.includes('"coordinates"')) {
+                            successCount++;
+                        }
+                    }
+                } catch (e) {
+                    addTest(`Geo Data (${file})`, 'error', `Failed to load: ${e.message}`);
+                }
+            }
+            
+            if (successCount === files.length) {
+                addTest('Geographic Data', 'success', `All ${files.length} files loaded and validated`);
+            } else {
+                addTest('Geographic Data', 'error', `Only ${successCount}/${files.length} files loaded successfully`);
+            }
+        }
+        
+        // Test 3: Check main application files
+        async function testAppFiles() {
+            const files = ['index.html', 'styles.css', 'aral-abm.js'];
+            let successCount = 0;
+            
+            for (const file of files) {
+                try {
+                    const response = await fetch(file);
+                    if (response.ok) {
+                        successCount++;
+                    }
+                } catch (e) {
+                    addTest(`App File (${file})`, 'error', `Failed to load: ${e.message}`);
+                }
+            }
+            
+            if (successCount === files.length) {
+                addTest('Application Files', 'success', `All ${files.length} files accessible`);
+            } else {
+                addTest('Application Files', 'error', `Only ${successCount}/${files.length} files accessible`);
+            }
+        }
+        
+        // Run tests
+        async function runTests() {
+            addTest('System Test', 'info', 'Starting comprehensive system test...');
+            
+            // Test p5.js
+            testP5();
+            
+            // Test files
+            await testAppFiles();
+            await testGeoData();
+            
+            // Final result
+            const totalTests = results.children.length - 1; // Subtract the info header
+            const successTests = results.querySelectorAll('.success').length;
+            
+            if (successTests === totalTests) {
+                addTest('Overall Result', 'success', `All tests passed! (${successTests}/${totalTests})`);
+                addTest('Next Steps', 'info', 'Open index.html in your browser to run the simulation');
+            } else {
+                addTest('Overall Result', 'error', `Some tests failed (${successTests}/${totalTests})`);
+            }
+        }
+        
+        // Start tests when page loads
+        window.addEventListener('load', runTests);
+    </script>
+    
+    <!-- Load p5.js for testing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+</body>
+</html>

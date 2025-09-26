@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aral Sea Agent-Based Model - Water Resource Simulation</title>
+    <meta name="description" content="Interactive simulation of water resource management in the Aral Sea region using agent-based modeling">
+    <meta name="keywords" content="Aral Sea, water resources, agent-based model, simulation, Central Asia">
+    <meta name="author" content="Aral Sea ABM Simulation">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Aral Sea Agent-Based Model">
+    <meta property="og:description" content="Interactive simulation of water resource management in the Aral Sea region">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Aral Sea Agent-Based Model">
+    <meta property="twitter:description" content="Interactive simulation of water resource management in the Aral Sea region">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- p5.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+</head>
+<body>
+    <div id="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Aral Sea Water Resource Simulation</h1>
+                <p class="subtitle">Agent-Based Model of Regional Water Management</p>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Simulation Canvas Container -->
+            <div id="canvas-container" class="canvas-container">
+                <!-- p5.js canvas will be inserted here -->
+            </div>
+            
+            <!-- Loading Screen -->
+            <div id="loading-screen" class="loading-screen">
+                <div class="loading-content">
+                    <div class="loading-spinner"></div>
+                    <p>Loading geographic data and initializing simulation...</p>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Aral Sea ABM Simulation. Educational tool for understanding water resource dynamics.</p>
+                <div class="footer-links">
+                    <a href="#about" onclick="showAbout()">About</a>
+                    <a href="#help" onclick="showHelp()">Help</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- About Modal -->
+    <div id="about-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('about-modal')">&times;</span>
+            <h2>About the Aral Sea Simulation</h2>
+            <div class="modal-body">
+                <p>This interactive simulation models the complex water resource dynamics in the Aral Sea region, where six countries (Kazakhstan, Uzbekistan, Turkmenistan, Kyrgyzstan, Tajikistan, and Afghanistan) compete for limited water resources.</p>
+                
+                <h3>Key Features:</h3>
+                <ul>
+                    <li><strong>Agent-Based Modeling:</strong> Each country is represented as an agent with strategic decision-making capabilities</li>
+                    <li><strong>Real Geographic Data:</strong> Uses actual country boundaries and river systems</li>
+                    <li><strong>Dynamic Water Flow:</strong> Simulates inflow from Syr Darya and Amu Darya rivers</li>
+                    <li><strong>Cooperation vs. Competition:</strong> Countries can choose between cooperative and competitive strategies</li>
+                    <li><strong>Environmental Factors:</strong> Includes evaporation, water scarcity penalties, and resource depletion</li>
+                </ul>
+                
+                <h3>Parameters:</h3>
+                <ul>
+                    <li><strong>Q (Inflow):</strong> River inflow rate to the Aral Sea</li>
+                    <li><strong>E (Evaporation):</strong> Water loss due to evaporation</li>
+                    <li><strong>Cooperation Benefits:</strong> Rewards for cooperative behavior</li>
+                    <li><strong>Defection Penalties:</strong> Costs for competitive behavior</li>
+                    <li><strong>Water Extraction:</strong> Amount each country takes from the system</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('help-modal')">&times;</span>
+            <h2>How to Use the Simulation</h2>
+            <div class="modal-body">
+                <h3>Controls:</h3>
+                <ul>
+                    <li><strong>Sliders:</strong> Adjust simulation parameters in real-time</li>
+                    <li><strong>Pause/Run:</strong> Control simulation execution</li>
+                    <li><strong>Step:</strong> Advance simulation one step at a time</li>
+                    <li><strong>Reset:</strong> Restart simulation with current parameters</li>
+                </ul>
+                
+                <h3>Visualization:</h3>
+                <ul>
+                    <li><strong>Blue Particles:</strong> Water inflow from rivers to the Aral Sea</li>
+                    <li><strong>Colored Triangles:</strong> Water outflow from the sea to countries</li>
+                    <li><strong>Water Level Bar:</strong> Current water level in the Aral Sea</li>
+                    <li><strong>History Graph:</strong> Water level changes over time</li>
+                    <li><strong>Utilization Bars:</strong> Water usage by each country</li>
+                </ul>
+                
+                <h3>Strategy Selection:</h3>
+                <p>For each country, you can set their strategy to:</p>
+                <ul>
+                    <li><strong>Auto:</strong> Strategy evolves based on payoffs and social learning</li>
+                    <li><strong>Coop:</strong> Always cooperative (sustainable water use)</li>
+                    <li><strong>Defect:</strong> Always competitive (maximize short-term gains)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="aral-abm.js"></script>
+    <script>
+        // Modal functions
+        function showAbout() {
+            document.getElementById('about-modal').style.display = 'block';
+        }
+        
+        function showHelp() {
+            document.getElementById('help-modal').style.display = 'block';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+        
+        // Hide loading screen when p5.js setup is complete
+        function hideLoadingScreen() {
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }
+        }
+        
+        // Make hideLoadingScreen globally available
+        window.hideLoadingScreen = hideLoadingScreen;
+    </script>
+</body>
+</html>
